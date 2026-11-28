@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LuxGS documentation</title>
+<style>
+  :root { --bg: #f5f5f3; --ink: #1b1b19; --dim: #62625b; --line: #d8d8d1; --panel: #ebebe7; --accent: #1f5fbf; --accent-ink: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #151514; --ink: #ecece6; --dim: #a2a299; --line: #35352f; --panel: #1f1f1d; --accent: #86b4ff; --accent-ink: #0c1830; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 16px 72px; background: var(--bg); color: var(--ink); font: 16px/1.65 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 920px; margin: 0 auto; }
+  h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.15; margin: 0 0 10px; }
+  h2 { font-size: 23px; margin: 52px 0 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+  h3 { font-size: 18px; margin: 30px 0 6px; }
+  p, ul, ol { max-width: 76ch; }
+  li { margin: 2px 0; }
+  a { color: var(--accent); }
+  nav.toc { margin: 14px 0 26px; font-size: 14px; color: var(--dim); line-height: 1.9; }
+  p.see { color: var(--dim); margin: 22px 0 10px; }
+  code { font: 0.92em Consolas, monospace; background: var(--panel); padding: 1px 5px; border-radius: 4px; }
+  .tablewrap { overflow-x: auto; margin: 12px 0 18px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  th { color: var(--dim); font-size: 13px; font-weight: 600; }
+  td:first-child { white-space: nowrap; font-weight: 600; }
+  footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; max-width: 78ch; }
+
+  figure.ba { margin: 0 0 30px; }
+  figure.ba figcaption { margin-top: 8px; color: var(--dim); font-size: 14px; max-width: 78ch; }
+  .cmp { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #000; border: 1px solid var(--line); border-radius: 6px; user-select: none; touch-action: none; }
+  .cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cmp img.after { clip-path: inset(0 0 0 50%); }
+  .cmp .handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #fff; transform: translateX(-1px); pointer-events: none; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); }
+  .cmp .handle::after { content: "\25C0 \25B6"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 999px; white-space: nowrap; }
+  .cmp .lbl { position: absolute; top: 10px; font-size: 13px; font-weight: 600; padding: 3px 9px; background: rgba(0, 0, 0, .62); color: #fff; border-radius: 4px; pointer-events: none; }
+  .cmp .lbl.left { left: 10px; } .cmp .lbl.right { right: 10px; }
+  .cmp input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+  .cmp input[type=range]:focus-visible + .handle { box-shadow: 0 0 0 3px var(--accent); }
+</style>
+</head>
+<body>
+<main>
+<h1 id="luxgs">LuxGS</h1>
+<nav class="toc"><a href="#install">Install</a> &middot; <a href="#quick-start">Quick start</a> &middot; <a href="#shadows-and-bounce-light-bake-the-lighting-proxy">Shadows and bounce light: bake the lighting proxy</a> &middot; <a href="#lighting-options">Lighting options</a> &middot; <a href="#instant-relight-and-pbr-relight">Instant Relight and PBR Relight</a> &middot; <a href="#level-of-detail">Level of detail</a> &middot; <a href="#known-limitations">Known limitations</a> &middot; <a href="#credits">Credits</a></nav>
+<p>Gaussian Splatting for Unreal Engine that takes the engine's lighting. Splats receive the lights of your scene
+through the G-buffer, like any other surface. A baked proxy mesh lets them cast shadows and bounce light through Lumen.</p>
+<ul>
+<li>Unreal Engine 5.7 and 5.8, Windows (Win64)</li>
+<li>Deferred rendering (the engine default). Works with Substrate on or off.</li>
+<li>License: Apache-2.0 (see <code>LICENSE</code>, <code>NOTICE</code>, <code>LICENSE-NanoGS.txt</code>, <code>LICENSE-ThirdParty.txt</code>)</li>
+</ul>
+<p class="see">Drag the handle: an ordinary 3D Gaussian Splatting capture as it was captured, and the same splats lit by the level.</p>
+<figure class="ba">
+<div class="cmp" data-cmp>
+<img src="img/instant__as_captured__hero_bust.jpg" alt="As captured">
+<img class="after" src="img/instant__low__hero_bust.jpg" alt="Lit by the level: low sun">
+<span class="lbl left">As captured</span><span class="lbl right">Lit by the level: low sun</span>
+<input type="range" min="0" max="100" value="50" aria-label="Drag to compare: As captured / Lit by the level: low sun">
+<span class="handle"></span>
+</div>
+<figcaption>Left: the colours stored in the file (<i>Captured Lighting Amount</i> = 1). Right: the same splats lit by the level&rsquo;s sun and sky, with a shadow on the floor (<i>Captured Lighting Amount</i> = 0, the default).</figcaption>
+</figure>
+<h2 id="install">Install</h2>
+<ol>
+<li>Copy the <code>LuxGS</code> folder into your project's <code>Plugins</code> folder (or install it from Fab into the engine).</li>
+<li>Start the editor and enable <strong>LuxGS</strong> under <em>Edit &gt; Plugins</em> if it is not enabled yet.</li>
+</ol>
+<p>No project setting has to be changed. The plugin ships the materials it needs.</p>
+<h2 id="quick-start">Quick start</h2>
+<ol>
+<li>Drag a 3D Gaussian Splatting <code>.ply</code> file into the Content Browser. It becomes a <strong>Gaussian Splat Asset</strong>.</li>
+<li>Drag the asset into the level.</li>
+<li>The splats are lit by the lights in the scene. Move or dim a light and they follow.</li>
+</ol>
+<p>What to expect of the import:</p>
+<ul>
+<li>The file is read as metres and converted to centimetres, with the usual camera convention of 3DGS trainers
+  (X right, Y down, Z forward) converted to Unreal's axes.</li>
+<li>Spherical harmonics up to degree 3 are kept.</li>
+<li>A <code>.ply</code> always imports as <strong>Instant Relight</strong> (see below). If the file carries extra trained material
+  fields, they are ignored and a warning is written to the Output Log.</li>
+</ul>
+<h2 id="shadows-and-bounce-light-bake-the-lighting-proxy">Shadows and bounce light: bake the lighting proxy</h2>
+<p>Out of the box a splat receives light but casts no shadow. To make it cast shadows and bounce light:</p>
+<ol>
+<li>In the Content Browser, right-click the splat asset and choose <strong>LuxGS &gt; Bake Proxy Mesh</strong>
+   (about ten seconds for 120,000 splats).</li>
+<li>Three assets appear next to it: <code>&lt;Asset&gt;_Proxy</code> (mesh), <code>&lt;Asset&gt;_ProxyAlbedo</code> (texture) and
+   <code>&lt;Asset&gt;_ProxyMat</code> (material instance). Save them together with the splat asset.</li>
+</ol>
+<p>The proxy is a simplified mesh of the splats. It sits just inside them, so the splats cover it, and it is
+what the engine's shadow maps and Lumen see.</p>
+<p>Per splat component (Details panel, <em>LuxGS</em>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Use Lighting Proxy</td>
+<td>Adds the baked proxy. Without a baked proxy this does nothing.</td>
+</tr>
+<tr>
+<td>Cast Shadows</td>
+<td>The proxy casts the splat's shadow, also while the splat is off screen.</td>
+</tr>
+<tr>
+<td>Bounce Captured Color</td>
+<td>Light bounced off the splat carries the splat's colours. Off = neutral grey.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bake settings are on the asset (<em>LuxGS &gt; Proxy Bake Settings</em>). The two you are most likely to touch:
+<strong>Proxy Bake Mode</strong> (Prop for a scanned object, Environment for a scan that is the scene itself) and
+<strong>Proxy Inset (cm)</strong>, which moves the proxy inward so the splats cover it.</p>
+<p>If you see a pale, lumpy surface in front of the splats after switching the proxy on, that is the proxy
+showing through. The defaults already push the proxy as far inside as the bake allows for objects up to
+about 2.7 m: <em>Proxy Inset (cm)</em> is 5 and <em>Surface Opacity Threshold</em> is 0.85. The bake cannot move the proxy
+further in than about 2 % of the asset's longest side (2.8 cm for a 1.5 m object); a larger value is reduced
+to that limit and the Output Log says which value was used. For a larger asset, raise <em>Proxy Inset (cm)</em> and
+bake again. Captures with thin, frayed or sparse surfaces can still show a little of the proxy at the limit;
+there, raising <em>Surface Opacity Threshold</em> further helps, at the cost of a slightly smaller shadow.</p>
+<h2 id="lighting-options">Lighting options</h2>
+<p>These are shared by every splat in the project, because lighting runs on one buffer into which all splats
+have been merged. They live in <em>Project Settings &gt; Plugins &gt; LuxGS</em> and are repeated on each splat component
+under <em>LuxGS &gt; Lighting (project wide)</em>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Captured Lighting Amount</td>
+<td>How much of the lighting already in the capture is kept. 0 = lit only by scene lights, 1 = looks exactly like the capture and ignores scene lights.</td>
+</tr>
+<tr>
+<td>Surface Direction</td>
+<td>Which direction lighting assumes for the splats. <em>Uniform</em> (default) gives even lighting with no shape shading. <em>Splat Shape</em> follows each splat: more form, more noise.</td>
+</tr>
+<tr>
+<td>Backlight Transmission</td>
+<td>Lets light through splats that are lit from behind, so they do not turn black against the light.</td>
+</tr>
+<tr>
+<td>Debug View</td>
+<td>Shows an intermediate buffer instead of the lit splats: the unlit splat colour, the surface normals, or the coverage (green = written as an opaque surface, red = translucent fringe). Resets to Off when the editor restarts.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="instant-relight-and-pbr-relight">Instant Relight and PBR Relight</h2>
+<ul>
+<li><strong>Instant Relight</strong>: any 3DGS <code>.ply</code>. The capture's colours are relit as they are. This is what every
+  imported file is.</li>
+<li><strong>PBR Relight</strong>: assets that carry trained base colour, roughness and normals per splat, produced by the
+  LuxGS training pipeline. They are lit as physically based materials. This version of the plugin renders
+  such assets but does not create them from a <code>.ply</code>.</li>
+</ul>
+<p>The <strong>Relight Mode</strong> row at the top of the <em>LuxGS</em> section of a splat component shows which mode the splat is
+drawn in. An asset that carries trained data starts in PBR Relight and can be switched to Instant Relight there,
+per component, to compare the two. An asset without that data is always Instant Relight: picking PBR Relight
+puts the row back, and a notification says why.</p>
+<p>A splat in PBR Relight uses its trained normals when <em>Surface Direction</em> is set to <em>Trained Normals</em>; with the
+default (<em>Uniform</em>) it is lit with a single direction like any other splat.</p>
+<h3>See the two modes</h3>
+<p class="see">Each comparison is one camera in one level of the LuxGS sample project. In the PBR Relight pictures every pair is an Unreal static mesh (left) and the trained splat asset (right).</p>
+<figure class="ba">
+<div class="cmp" data-cmp>
+<img src="img/instant__as_captured__front.jpg" alt="As captured">
+<img class="after" src="img/instant__dusk_lights__front.jpg" alt="Lit by the level: dusk and two point lights">
+<span class="lbl left">As captured</span><span class="lbl right">Lit by the level: dusk and two point lights</span>
+<input type="range" min="0" max="100" value="50" aria-label="Drag to compare: As captured / Lit by the level: dusk and two point lights">
+<span class="handle"></span>
+</div>
+<figcaption>Three objects of the sample level <code>L_InstantRelight</code>. On the right the sun is low behind them and two point lights, one warm and one cool, stand in front.</figcaption>
+</figure>
+<figure class="ba">
+<div class="cmp" data-cmp>
+<img src="img/spheres__day__trio_left.jpg" alt="Midday sun">
+<img class="after" src="img/spheres__dusk_lights__trio_left.jpg" alt="Dusk and two point lights">
+<span class="lbl left">Midday sun</span><span class="lbl right">Dusk and two point lights</span>
+<input type="range" min="0" max="100" value="50" aria-label="Drag to compare: Midday sun / Dusk and two point lights">
+<span class="handle"></span>
+</div>
+<figcaption>Sample level <code>L_MaterialSpheres</code>. Splats and meshes change together when the lighting changes.</figcaption>
+</figure>
+<figure class="ba">
+<div class="cmp" data-cmp>
+<img src="img/objects__day__group_bearb.jpg" alt="Midday sun">
+<img class="after" src="img/objects__dusk_lights_bearb__group_bearb.jpg" alt="Dusk and two point lights">
+<span class="lbl left">Midday sun</span><span class="lbl right">Dusk and two point lights</span>
+<input type="range" min="0" max="100" value="50" aria-label="Drag to compare: Midday sun / Dusk and two point lights">
+<span class="handle"></span>
+</div>
+<figcaption>Sample level <code>L_MaterialObjects</code>: a bear in bare wood (left pair) and lacquered (right pair).</figcaption>
+</figure>
+<h2 id="level-of-detail">Level of detail</h2>
+<p>For large assets, right-click the asset and use the <strong>Cluster LOD</strong> submenu to build a cluster hierarchy for
+distance-based level of detail and culling. (This is the plugin's own hierarchy for splats, not the engine's
+Nanite.) <em>LOD Error Threshold</em> on the component sets how soon a distant
+asset switches to a coarser level. The original <code>.ply</code> must still be at the path it was imported from.</p>
+<h2 id="known-limitations">Known limitations</h2>
+<ul>
+<li>A splat without a baked proxy casts no shadow and bounces no light.</li>
+<li>The proxy is drawn in the scene and hidden only by the splats in front of it. Where the splats are thin it
+  can show through; see <em>Proxy Inset (cm)</em> above.</li>
+<li>The coarsest level of detail covers less area and is darker than the full asset. Automatic selection keeps
+  brightness at ordinary distances; if a distant asset looks dark, lower <em>LOD Error Threshold</em>.</li>
+<li>Forward shading and mobile renderers are not supported.</li>
+<li>Metals and mirror-like surfaces are outside what PBR Relight assets can represent.</li>
+<li>Positions are stored with 16-bit precision relative to the asset origin; very large scans lose precision
+  far from the origin.</li>
+<li>With <em>Surface Direction = Uniform</em>, the brightness of backlit splats differs slightly between engine
+  versions and between Substrate on and off.</li>
+<li>The plugin cannot be installed next to the original NanoGS plugin (same module names).</li>
+</ul>
+<h2 id="credits">Credits</h2>
+<p>The renderer core derives from NanoGaussianSplatting (NanoGS) by TimChen, MIT License. Further credits are in
+<code>NOTICE</code>.</p>
+<footer>This page is generated from the README that ships with the plugin. The pictures are level-viewport screenshots of the LuxGS sample project in Unreal Engine 5.7, with a movable sun, the sky atmosphere, a real-time captured sky light and fixed exposure; nothing was edited afterwards.</footer>
+</main>
+<script>
+  document.querySelectorAll('[data-cmp]').forEach(function (box) {
+    var range = box.querySelector('input[type=range]'), after = box.querySelector('img.after'), handle = box.querySelector('.handle');
+    function apply(v) { after.style.clipPath = 'inset(0 0 0 ' + v + '%)'; handle.style.left = v + '%'; }
+    range.addEventListener('input', function () { apply(range.value); }); apply(range.value);
+  });
+</script>
+</body>
+</html>
