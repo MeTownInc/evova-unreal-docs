@@ -1,0 +1,43 @@
+LuxGS
+Copyright (c) 2026 MeTown Inc.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes software derived from NanoGaussianSplatting (NanoGS)
+by TimChen (https://github.com/TimChen1383/NanoGaussianSplatting),
+Copyright (c) 2026 TimChen, licensed under the MIT License.
+The full MIT license text is in LICENSE-NanoGS.txt.
+
+The files derived from NanoGS are the renderer core in Source/NanoGS,
+Source/NanoGSEditor and part of Shaders/Private; each such file names NanoGS in its
+first line. Files whose first line names only MeTown Inc. were written for LuxGS.
+
+Third-party lineage
+-------------------
+
+The NanoGS renderer core names further projects as the origin of some of its code and data
+layouts, and part of the LuxGS lighting code was ported from MeTown's own Unity plugin, which is a
+fork of UnityGaussianSplatting. All four projects below are under the MIT License; their copyright
+notices and the licence text are in LICENSE-ThirdParty.txt.
+
+- UnityGaussianSplatting by Aras Pranckevičius (https://github.com/aras-p/UnityGaussianSplatting).
+  Splat data layout and 2D covariance code in Shaders/Private/GaussianDataTypes.ush. The
+  screen-space lighting, normal reconstruction and shadow-map passes
+  (Shaders/Private/LuxGSScreenLighting.usf, LuxGSScreenNormal.usf, LuxGSShadowMapInject.usf)
+  were written by MeTown for its Unity plugin, a fork of this project, and ported from there.
+- splat by Kevin Kwok (https://github.com/antimatter15/splat). Covariance decomposition in
+  Shaders/Private/GaussianDataTypes.ush, by way of the Unity implementation above.
+- Spark by World Labs Technologies, Inc. (https://github.com/sparkjsdev/spark). The 16-byte
+  packed splat layout in Source/NanoGS/Public/GaussianDataTypes.h and its decoder in
+  Shaders/Private/GaussianSplatting.ush.
+- SuperSplat by PlayCanvas Ltd. (https://github.com/playcanvas/supersplat). The normalised
+  Gaussian falloff in Shaders/Private/GaussianSplatRendering.usf.
+
+Other references
+----------------
+
+- The tone-mapping inverse in Shaders/Private/GaussianSplatComposite.usf uses the ACES filmic
+  curve fit published by Krzysztof Narkowicz, who offers it under public domain (CC0) or MIT.
+- The spherical-harmonics constants and their evaluation order in
+  Shaders/Private/SphericalHarmonics.ush are those of "3D Gaussian Splatting for Real-Time
+  Radiance Field Rendering" (Kerbl, Kopanas, Leimkühler, Drettakis, 2023).
