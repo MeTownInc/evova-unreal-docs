@@ -1,21 +1,25 @@
 Third-party notices for LuxGS
 
 Parts of this plugin follow code or data layouts of the projects below. Each is distributed under
-the MIT License; the copyright notices are listed first and the licence text, which is the same for
-all of them, follows once. NOTICE says which files each one concerns. NanoGS has its own file,
-LICENSE-NanoGS.txt.
+the MIT License; the copyright notices are listed first, each with a line on what it was used for,
+and the licence text, which is the same for all of them, follows once. NOTICE says which files each
+one concerns. NanoGS has its own file, LICENSE-NanoGS.txt.
 
 UnityGaussianSplatting  https://github.com/aras-p/UnityGaussianSplatting
     Copyright (c) 2023 Aras Pranckevičius
+    Used for: the splat data layout and the 2D covariance code.
 
 splat  https://github.com/antimatter15/splat
     Copyright (c) 2023 Kevin Kwok
+    Used for: the covariance decomposition (by way of the Unity implementation above).
 
 Spark  https://github.com/sparkjsdev/spark
     Copyright (c) 2025 World Labs Technologies, Inc.
+    Used for: the 16-byte packed splat layout and its decoder.
 
 SuperSplat  https://github.com/playcanvas/supersplat
     Copyright (c) 2011-2026 PlayCanvas Ltd.
+    Used for: the normalised Gaussian falloff of a splat.
 
 --------------------------------------------------------------------------------
 MIT License
