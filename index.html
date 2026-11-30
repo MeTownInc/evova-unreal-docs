@@ -49,16 +49,16 @@ through the G-buffer, like any other surface. A baked proxy mesh lets them cast 
 <li>Deferred rendering (the engine default). Works with Substrate on or off.</li>
 <li>License: Apache-2.0 (see <a href="license/LICENSE.txt"><code>LICENSE</code></a>, <a href="license/NOTICE.txt"><code>NOTICE</code></a>, <a href="license/LICENSE-NanoGS.txt"><code>LICENSE-NanoGS.txt</code></a>, <a href="license/LICENSE-ThirdParty.txt"><code>LICENSE-ThirdParty.txt</code></a>)</li>
 </ul>
-<p class="see">Drag the handle: an ordinary 3D Gaussian Splatting capture as it was captured, and the same splats lit by the level.</p>
+<p class="see">Drag the handle to change the lighting: one jar as an Unreal mesh, as Gaussian splats in Instant Relight and in PBR Relight.</p>
 <figure class="ba">
 <div class="cmp" data-cmp>
-<img src="img/instant__as_captured__hero_bust.jpg" alt="As captured">
-<img class="after" src="img/instant__low__hero_bust.jpg" alt="Lit by the level: low sun">
-<span class="lbl left">As captured</span><span class="lbl right">Lit by the level: low sun</span>
-<input type="range" min="0" max="100" value="50" aria-label="Drag to compare: As captured / Lit by the level: low sun">
+<img src="img/objects__low__az00__triptych.jpg" alt="Low sun">
+<img class="after" src="img/objects__dusk_lights__az00__triptych.jpg" alt="Dusk and two point lights">
+<span class="lbl left">Low sun</span><span class="lbl right">Dusk and two point lights</span>
+<input type="range" min="0" max="100" value="50" aria-label="Drag to compare: Low sun / Dusk and two point lights">
 <span class="handle"></span>
 </div>
-<figcaption>Left: the colours stored in the file (<i>Captured Lighting Amount</i> = 1). Right: the same splats lit by the level&rsquo;s sun and sky, with a shadow on the floor (<i>Captured Lighting Amount</i> = 0, the default).</figcaption>
+<figcaption>A glazed jar of the sample project, three ways: the Unreal static mesh, Gaussian splats in Instant Relight (the colours stored in the file lit by the level without material data) and the same splats in PBR Relight (with their trained base colour, roughness and normals). Three pictures of one camera, each with the jar at the same place, set side by side; the slider changes the lighting. PBR Relight assets come from the LuxGS training pipeline; this version of the plugin renders them and does not create them from a <code>.ply</code>.</figcaption>
 </figure>
 <h2 id="install">Install</h2>
 <ol>
@@ -198,10 +198,10 @@ default (<em>Uniform</em>) it is lit with a single direction like any other spla
 </figure>
 <figure class="ba">
 <div class="cmp" data-cmp>
-<img src="img/objects__day__group_bearb.jpg" alt="Midday sun">
-<img class="after" src="img/objects__dusk_lights_bearb__group_bearb.jpg" alt="Dusk and two point lights">
-<span class="lbl left">Midday sun</span><span class="lbl right">Dusk and two point lights</span>
-<input type="range" min="0" max="100" value="50" aria-label="Drag to compare: Midday sun / Dusk and two point lights">
+<img src="img/objects__low__group_bearb.jpg" alt="Low sun">
+<img class="after" src="img/objects__back__group_bearb.jpg" alt="Back light">
+<span class="lbl left">Low sun</span><span class="lbl right">Back light</span>
+<input type="range" min="0" max="100" value="50" aria-label="Drag to compare: Low sun / Back light">
 <span class="handle"></span>
 </div>
 <figcaption>Sample level <code>L_MaterialObjects</code>: a bear in bare wood (left pair) and lacquered (right pair).</figcaption>
